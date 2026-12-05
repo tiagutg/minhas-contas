@@ -4,14 +4,20 @@ App para organizar as finanças do mês direto no celular. Funciona como PWA: d�
 
 ## Funcionalidades
 
-- Resumo do mês com a sobra, o quanto dá para gastar por dia e a parte do salário já comprometida
+- Boas-vindas guiadas na primeira abertura
+- Resumo do mês com a sobra, o quanto dá para gastar por dia e as próximas contas com botão de pagar
+- Destaque para contas atrasadas e que vencem nos próximos dias
 - Contas fixas com dia de vencimento e marcação de pago a cada mês
 - Contas parceladas, mostrando quantas parcelas faltam e quando a sobra aumenta
 - Limites de gasto (ex.: gasolina) com acompanhamento do quanto resta
-- Gastos variáveis por categoria e rendas extras
+- Gastos por categoria, com lançamento rápido e busca em todos os meses
+- Rendas extras
+- Metas de economia com depósitos e retiradas
+- Desfazer depois de salvar, pagar ou excluir
+- Exportação do mês para planilha (CSV)
 - Histórico por mês e gráfico da sobra dos últimos meses
 - Tema claro, escuro ou automático
-- Backup e restauração dos dados
+- Backup e restauração dos dados por arquivo ou texto
 
 ## Privacidade
 
