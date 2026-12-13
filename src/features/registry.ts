@@ -1,8 +1,10 @@
 import { resumoSheets } from '@/features/resumo/sheets'
 import { contasSheets } from '@/features/contas/sheets'
+import { gastosSheets } from '@/features/gastos/sheets'
 import type { SheetRegistry } from '@/features/sheet-types'
 
 export const SHEETS: SheetRegistry = {
   ...resumoSheets,
   ...contasSheets,
+  ...gastosSheets,
 }

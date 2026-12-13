@@ -2,8 +2,10 @@ import type { ComponentType } from 'react'
 import type { TabId } from '@/components/layout/tabs'
 import { ResumoScreen } from '@/features/resumo/resumo-screen'
 import { ContasScreen } from '@/features/contas/contas-screen'
+import { GastosScreen } from '@/features/gastos/gastos-screen'
 
 export const SCREENS: Partial<Record<TabId, ComponentType>> = {
   resumo: ResumoScreen,
   contas: ContasScreen,
+  gastos: GastosScreen,
 }
