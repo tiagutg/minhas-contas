@@ -3,10 +3,12 @@ import { AppHeader } from '@/components/layout/app-header'
 import { BottomNav } from '@/components/layout/bottom-nav'
 import { MonthSelector } from '@/components/layout/month-selector'
 import { SideMenu } from '@/components/layout/side-menu'
+import type { ActionId } from '@/components/layout/actions'
 import type { TabId } from '@/components/layout/tabs'
 import { Toaster } from '@/components/ui/sonner'
 import { monthOf } from '@/domain/months'
 import { AppContext } from '@/features/app-context'
+import { exportMonth } from '@/features/export/export-month'
 import { OnboardingGate } from '@/features/onboarding/onboarding-gate'
 import { SCREENS } from '@/features/screens'
 import { SheetHost, type SheetState } from '@/features/sheet-host'
@@ -15,7 +17,7 @@ import { actionSheet, type SheetSpec } from '@/features/sheet-types'
 import { useHash } from '@/hooks/use-hash'
 import { useNotices } from '@/hooks/use-notices'
 import { useTheme } from '@/hooks/use-theme'
-import { useAppStore } from '@/store'
+import { appStore, useAppStore } from '@/store'
 
 /** Distância dos avisos até o fim da tela: acima da barra de abas. */
 const TOAST_OFFSET = { bottom: 'calc(84px + env(safe-area-inset-bottom))' }
@@ -48,6 +50,13 @@ function MainApp() {
     setTab(next)
     window.scrollTo(0, 0)
   }, [])
+
+  const runAction = (action: ActionId) => {
+    const spec = actionSheet(action)
+    if (spec) return openSheet(spec)
+    setMenuOpen(false)
+    exportMonth(appStore.getState().data, month)
+  }
 
   const app = useMemo(
     () => ({ month, setMonth, openSheet, goTab, query, setQuery, touring, setTouring }),
@@ -82,11 +91,7 @@ function MainApp() {
       </div>
 
       <BottomNav tab={tab} onChange={goTab} />
-      <SideMenu
-        open={menuOpen}
-        onOpenChange={setMenuOpen}
-        onAction={(action) => openSheet(actionSheet(action))}
-      />
+      <SideMenu open={menuOpen} onOpenChange={setMenuOpen} onAction={runAction} />
       <SheetHost sheet={sheet} close={closeSheet} />
       <OnboardingGate />
       <Toaster offset={TOAST_OFFSET} mobileOffset={TOAST_OFFSET} />

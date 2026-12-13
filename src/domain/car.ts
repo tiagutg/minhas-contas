@@ -86,3 +86,13 @@ export function kmStats(data: AppData) {
     lastKm: all.length ? all[all.length - 1].km! : null,
   }
 }
+
+export const CAR_USE_LABEL: Record<FuelUse, string> = {
+  trabalho: 'Trabalho dela',
+  uber: 'Uber',
+  lazer: 'Lazer',
+}
+
+/** Nome de um lançamento do carro nas listas e na planilha. */
+export const logTitle = (log: CarLog) =>
+  log.type === 'gas' ? `Gasolina · ${CAR_USE_LABEL[log.use!] ?? ''}` : (log.desc ?? '')

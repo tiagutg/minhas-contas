@@ -20,7 +20,7 @@ export type SheetSpec =
   | { type: 'paste' }
   | { type: 'backup' }
   | { type: 'help' }
-  | { type: 'pending'; action: ActionId }
+  | { type: 'calendar' }
 
 export type SheetType = SheetSpec['type']
 
@@ -36,7 +36,8 @@ export interface SheetDef<T extends SheetType> {
 
 export type SheetRegistry = { [T in SheetType]?: SheetDef<T> }
 
-export function actionSheet(action: ActionId): SheetSpec {
+/** A folha de uma ação do menu; `null` para as que acontecem direto, sem folha. */
+export function actionSheet(action: ActionId): SheetSpec | null {
   switch (action) {
     case 'addVar':
       return { type: 'expense' }
@@ -60,7 +61,9 @@ export function actionSheet(action: ActionId): SheetSpec {
       return { type: 'backup' }
     case 'help':
       return { type: 'help' }
-    default:
-      return { type: 'pending', action }
+    case 'icsDlg':
+      return { type: 'calendar' }
+    case 'export':
+      return null
   }
 }

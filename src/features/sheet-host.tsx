@@ -1,4 +1,3 @@
-import { ACTIONS } from '@/components/layout/actions'
 import { BottomSheet } from '@/components/layout/bottom-sheet'
 import { QuickAdd } from '@/components/layout/quick-add'
 import { useApp } from '@/features/app-context'
@@ -22,21 +21,20 @@ export function SheetHost({ sheet, close }: { sheet: SheetState | null; close: (
   const { spec } = sheet
   const def = SHEETS[spec.type] as SheetDef<SheetType> | undefined
   const title =
-    spec.type === 'quick'
-      ? 'O que você quer adicionar?'
-      : spec.type === 'pending'
-        ? ACTIONS[spec.action].label
-        : (def?.title(spec, data) ?? '')
+    spec.type === 'quick' ? 'O que você quer adicionar?' : (def?.title(spec, data) ?? '')
 
   return (
     <BottomSheet open={sheet.open} title={title} onClose={close}>
       <div key={sheet.key}>
         {spec.type === 'quick' ? (
-          <QuickAdd onAction={(action) => openSheet(actionSheet(action))} />
-        ) : def ? (
-          def.render({ spec, close })
+          <QuickAdd
+            onAction={(action) => {
+              const next = actionSheet(action)
+              if (next) openSheet(next)
+            }}
+          />
         ) : (
-          <p className="text-sm text-muted-foreground">Esta parte ainda está em construção.</p>
+          def?.render({ spec, close })
         )}
       </div>
     </BottomSheet>

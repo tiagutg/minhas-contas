@@ -14,27 +14,19 @@ import {
 } from '@/features/common/ui'
 import type { SheetSpec } from '@/features/sheet-types'
 import { amt, byDue } from '@/domain/bills'
-import { carCalc, coverage, kmStats, uberWeeklyGoal } from '@/domain/car'
+import { CAR_USE_LABEL, carCalc, coverage, kmStats, logTitle, uberWeeklyGoal } from '@/domain/car'
 import { billIcon } from '@/domain/categories'
 import { brl, sum } from '@/domain/format'
 import { monthLong, short } from '@/domain/months'
-import type { CarLog, FuelUse } from '@/domain/types'
+import type { FuelUse } from '@/domain/types'
 import { cn } from '@/lib/utils'
 import { useAppStore } from '@/store'
 
-const USE_LABEL: Record<FuelUse, string> = {
-  trabalho: 'Trabalho dela',
-  uber: 'Uber',
-  lazer: 'Lazer',
-}
 const USE_COLOR: [FuelUse, string][] = [
   ['trabalho', '#ec4899'],
   ['uber', '#22c55e'],
   ['lazer', '#8b5cf6'],
 ]
-
-const logTitle = (log: CarLog) =>
-  log.type === 'gas' ? `Gasolina · ${USE_LABEL[log.use!] ?? ''}` : (log.desc ?? '')
 
 const dayMonth = (date: string) => `${date.slice(8)}/${date.slice(5, 7)}`
 
@@ -222,7 +214,7 @@ function FuelCard({ partner }: { partner: string }) {
           {USE_COLOR.map(([id, color]) => (
             <BarRow
               key={id}
-              label={USE_LABEL[id]}
+              label={CAR_USE_LABEL[id]}
               value={brl(use[id] || 0)}
               ratio={total ? (use[id] || 0) / total : 0}
               color={color}
