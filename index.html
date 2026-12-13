@@ -112,6 +112,7 @@ details.more[open] summary svg{transform:rotate(180deg)}
   </div>
   <div class="card"><div class="hd"><h2>Próximas contas</h2><button class="btn s g" data-go="contas" style="color:var(--pr)">Ver todas</button></div><div id="upcoming"></div></div>
   <div class="card" id="limCard"><div class="hd"><h2>Limites do mês</h2></div><div id="lims"></div></div>
+  <div class="card" id="carCard"><div class="hd"><h2>Carro</h2><button class="btn s g" data-go="carro" style="color:var(--pr)">Ver carro</button></div><div id="carMini"></div></div>
   <div class="card" id="goalCard"><div class="hd"><h2>Metas</h2><button class="btn s g" data-go="metas" style="color:var(--pr)">Ver metas</button></div><div id="goalMini"></div></div>
   <details class="card more">
     <summary>Mais detalhes do mês <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
@@ -129,14 +130,14 @@ details.more[open] summary svg{transform:rotate(180deg)}
 .row{display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid var(--bd);cursor:pointer}
 .row:last-child{border-bottom:0}
 .row .n{flex:1;min-width:0}.row .n b{display:block;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.row .n small{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--mf);font-size:13px}
+.row .n small{display:block;color:var(--mf);font-size:13px;line-height:1.5}
 .row .v{font-weight:600;white-space:nowrap;text-align:right}.row .v.plus{color:var(--ok)}
 .row.done .n b,.row.done .v{color:var(--mf);text-decoration:line-through}
 .chk{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--bd);background:var(--bg);display:grid;place-items:center;cursor:pointer;padding:0;transition:background .2s,border-color .2s}
 .chk[aria-checked=true]{background:var(--ok);border-color:var(--ok)}
 .chk svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:3;opacity:0}.chk[aria-checked=true] svg{opacity:1}
 .pay{flex:none;background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok);border-color:transparent;font-weight:600}
-.pill{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.pill{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:99px;white-space:nowrap;margin-right:6px;line-height:1.6}
 .pill.n{color:var(--de);background:color-mix(in srgb,var(--de) 14%,transparent)}
 .pill.w{color:var(--wa);background:color-mix(in srgb,#f59e0b 18%,transparent)}
 .pill.o{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
@@ -170,6 +171,33 @@ details.more[open] summary svg{transform:rotate(180deg)}
     <div id="varList"></div>
   </div>
 </section>
+<style>
+.hero.car{background:linear-gradient(140deg,#475569 0%,#1e293b 55%,#0f172a 100%);box-shadow:0 12px 30px -12px rgba(15,23,42,.6)}
+.hero.car.bad{background:linear-gradient(140deg,#fb7185 0%,#e11d48 50%,#9f1239 100%)}
+.crow{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:3px 0}.crow b{white-space:nowrap}
+.qa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.qa button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px 2px;border:1px solid var(--bd);border-radius:16px;background:var(--bg);font-size:12px;font-weight:500;cursor:pointer;min-height:84px;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+.qa .ic{width:36px;height:36px}
+.row .v.muted{color:var(--mf);font-weight:500}
+</style>
+<section id="p-carro" hidden>
+  <div class="card" id="carSetup"></div>
+  <div id="carMain">
+    <div class="card hero car" id="carHero"></div>
+    <div class="qa">
+      <button type="button" data-act="addGas"><span class="ic" style="--c:#f59e0b" data-ic="fuel"></span>Abastecer</button>
+      <button type="button" data-act="addUber"><span class="ic" style="--c:#22c55e" data-ic="cash"></span>Ganho Uber</button>
+      <button type="button" data-act="addManut"><span class="ic" style="--c:#f97316" data-ic="wrench"></span>Manutenção</button>
+      <button type="button" data-act="addCarBill"><span class="ic" style="--c:#3b82f6" data-ic="cal"></span>Conta</button>
+    </div>
+    <div class="card"><div class="hd"><h2>Contas do carro</h2></div><div id="carBills"></div></div>
+    <div class="card"><div class="hd"><h2>Gasolina do mês</h2></div><div id="carGas"></div></div>
+    <div class="card"><div class="hd"><h2>Lançamentos do mês</h2></div><div id="carLogs"></div></div>
+    <div class="card"><div class="hd"><h2>Manutenção pendente</h2><button class="btn s" data-act="addTodo">Adicionar</button></div><div id="carTodo"></div></div>
+    <div class="card"><div class="hd"><h2>Consumo</h2></div><div id="carKm"></div></div>
+    <button class="btn g w" data-act="carCfg" style="margin-top:10px;color:var(--pr)">Editar dados do carro</button>
+  </div>
+</section>
 <section id="p-metas" hidden>
   <div class="card">
     <div class="hd"><h2>Metas</h2><button class="btn p s" data-act="addGoal">Nova meta</button></div>
@@ -179,9 +207,9 @@ details.more[open] summary svg{transform:rotate(180deg)}
 </div>
 
 <style>
-.bn{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px max(8px,calc(50% - 280px)) max(10px,env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--bd)}
+.bn{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px max(6px,calc(50% - 280px)) max(10px,env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--bd)}
 .tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;border:0;background:none;color:var(--mf);font-size:12px;font-weight:500;cursor:pointer;border-radius:12px}
-.tab .pi{display:grid;place-items:center;padding:4px 18px;border-radius:99px;transition:background .2s}.tab svg{width:22px;height:22px}
+.tab .pi{display:grid;place-items:center;padding:4px 14px;border-radius:99px;transition:background .2s}.tab svg{width:22px;height:22px}
 .tab[aria-selected=true]{color:var(--pr);font-weight:600}.tab[aria-selected=true] .pi{background:color-mix(in srgb,var(--pr) 14%,transparent)}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:7;width:min(520px,calc(100% - 24px));display:flex;align-items:center;gap:10px;background:light-dark(#0b1220,#f5f7fb);color:light-dark(#fff,#0b1220);border-radius:14px;padding:8px 8px 8px 16px;font-size:14px;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
 .toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
@@ -191,6 +219,7 @@ details.more[open] summary svg{transform:rotate(180deg)}
   <button class="tab" role="tab" data-tab="resumo" aria-selected="true"><span class="pi"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9v9Z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15Z"/></svg></span>Resumo</button>
   <button class="tab" role="tab" data-tab="contas" aria-selected="false"><span class="pi"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg></span>Contas</button>
   <button class="tab" role="tab" data-tab="gastos" aria-selected="false"><span class="pi"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/></svg></span>Gastos</button>
+  <button class="tab" role="tab" data-tab="carro" aria-selected="false"><span class="pi"><svg viewBox="0 0 24 24"><path d="M19 17h2v-4l-2-5H5l-2 5v4h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 17h6M3 13h18"/></svg></span>Carro</button>
   <button class="tab" role="tab" data-tab="metas" aria-selected="false"><span class="pi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span>Metas</button>
 </nav>
 <div class="toast" id="toast" role="status"><span id="toastT"></span><button class="btn" data-act="undo" id="undoBtn">Desfazer</button></div>
@@ -217,11 +246,14 @@ details.more[open] summary svg{transform:rotate(180deg)}
     <div class="dh"><svg class="logo" style="width:38px;height:38px" aria-hidden="true"><use href="#logo"/></svg><b>Minhas contas</b><button class="btn g" data-act="menuClose" aria-label="Fechar menu"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
     <div class="gl">Adicionar</div>
     <button class="it" data-act="addVar"><span class="ic" style="--c:#f97316" data-ic="bag"></span>Gasto</button>
+    <button class="it" data-act="addGas"><span class="ic" style="--c:#f59e0b" data-ic="fuel"></span>Abastecimento</button>
+    <button class="it" data-act="addUber"><span class="ic" style="--c:#22c55e" data-ic="cash"></span>Ganho Uber</button>
     <button class="it" data-act="addFixed"><span class="ic" style="--c:#3b82f6" data-ic="cal"></span>Conta do mês</button>
     <button class="it" data-act="addExtra"><span class="ic" style="--c:#14b8a6" data-ic="wallet"></span>Renda extra</button>
     <button class="it" data-act="addGoal"><span class="ic" style="--c:#8b5cf6" data-ic="target"></span>Meta</button>
     <div class="gl">Ajustes</div>
     <button class="it" data-act="salary"><span class="ic" style="--c:#22c55e" data-ic="cash"></span>Salário</button>
+    <button class="it" data-act="carCfg"><span class="ic" style="--c:#475569" data-ic="car"></span>Dados do carro</button>
     <div class="gl">Aparência</div>
     <div class="seg" role="group" aria-label="Tema">
       <button data-act="theme" data-v="auto" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Auto</button>
@@ -350,6 +382,7 @@ const IC={
  down:['#64748b','<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>'],
  help:['#0ea5e9','<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>'],
  check:['#0d9488','<circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/>'],
+ wrench:['#f97316','<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>'],
  search:['#64748b','<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>']
 };
 const PICK=['receipt','music','cloud','tv','dumbbell','utensils','phone','wifi','smile','heart','bike','fuel','car','sparkles','home','zap','book','bag','ticket','gift','shield','plane'];
@@ -372,7 +405,8 @@ function migrate(d){
   }
   if(d.v<3){d.goals=[];d.onboarded=d.fixed.length>0||(d.salHist||[]).some(h=>h.amount>0);d.v=3}
   d.goals=Array.isArray(d.goals)?d.goals:[];d.salHist=d.salHist&&d.salHist.length?d.salHist:[{from:'0000-00',amount:0}];d.created=d.created||curKey;
-  Object.values(d.months).forEach(m=>{m.paid=m.paid||{};m.vars=m.vars||[];m.extras=m.extras||[]});
+  Object.values(d.months).forEach(m=>{m.paid=m.paid||{};m.vars=m.vars||[];m.extras=m.extras||[];m.car=m.car||[];m.uber=m.uber||[]});
+  d.carTodo=Array.isArray(d.carTodo)?d.carTodo:[];d.car=d.car||null;
   d.goals.forEach(g=>g.deps=g.deps||[]);
   return d;
 }
@@ -382,7 +416,7 @@ try{S=migrate(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
 if(!S)S=fresh();
 const save=()=>{let ok=true;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){ok=false}$('warn').hidden=ok};
 let K=curKey,tab='resumo',query='';
-const mon=k=>{k=k||K;return S.months[k]||(S.months[k]={paid:{},vars:[],extras:[]})};
+const mon=k=>{k=k||K;return S.months[k]||(S.months[k]={paid:{},vars:[],extras:[],car:[],uber:[]})};
 const atHist=(h,k)=>{let a=h[0]?h[0].amount:0;for(const x of h)if(x.from<=k)a=x.amount;return a};
 const setHist=(h,k,a)=>{const n=h.filter(x=>x.from<k);n.push({from:k,amount:a});return n};
 const amt=(f,k)=>atHist(f.hist,k);
@@ -394,7 +428,7 @@ const catIc=c=>{if(c.startsWith('lim:')){const f=limOf(c);return f?icOf(f):'tag'
 const goalSaved=g=>tot(g.deps);
 
 function calc(k){
-  const m=S.months[k]||{paid:{},vars:[],extras:[]};
+  const m=S.months[k]||{paid:{},vars:[],extras:[],car:[],uber:[]};
   const items=S.fixed.filter(f=>act(f,k)),limIds=new Set(items.filter(f=>f.kind==='limite').map(f=>'lim:'+f.id));
   let fx=0,lim=0,pd=0;const spent={};
   items.forEach(f=>{const a=amt(f,k);
@@ -402,8 +436,8 @@ function calc(k){
     else{fx+=a;if(m.paid[f.id])pd+=a}});
   const other=tot(m.vars.filter(v=>!limIds.has(v.cat)));
   const saved=S.goals.reduce((s,g)=>s+tot(g.deps.filter(d=>d.date.slice(0,7)===k)),0);
-  const sl=salAt(k),ex=tot(m.extras),inc=sl+ex;
-  return{m,items,fx,lim,other,pd,sl,ex,inc,spent,saved,left:inc-fx-lim-other-saved};
+  const sl=salAt(k),ex=tot(m.extras),ub=tot(m.uber||[]),carMine=tot((m.car||[]).filter(x=>x.who==='eu')),inc=sl+ex+ub;
+  return{m,items,fx,lim,other,pd,sl,ex,ub,carMine,inc,spent,saved,left:inc-fx-lim-other-saved-carMine};
 }
 function status(f,m,k){
   if(f.kind==='limite')return null;
@@ -426,7 +460,8 @@ function billRow(f,c,mode){
   if(f.due&&!(st&&st.c!=='o'))bits.push('Vence dia '+esc(f.due));
   const pill=st&&st.c!=='o'?`<span class="pill ${st.c}">${st.t}</span>`:'';
   const right=mode==='pay'?`<button type="button" class="btn s pay" data-act="toggle" data-id="${esc(f.id)}">Pagar</button>`:`<button type="button" class="chk" role="checkbox" aria-checked="${p}" aria-label="Marcar ${esc(f.name)} como paga" data-act="toggle" data-id="${esc(f.id)}">${tick}</button>`;
-  return `<div class="row${p&&mode!=='pay'?' done':''}" tabindex="0" data-act="editFixed" data-id="${esc(f.id)}">${av(icOf(f))}<div class="n"><b>${esc(f.name)}</b><small>${pill}${bits.join(' · ')}</small></div><div class="v">${brl(a)}</div>${right}</div>`;
+  if(mode==='pay')return `<div class="row" tabindex="0" data-act="editFixed" data-id="${esc(f.id)}">${av(icOf(f))}<div class="n"><b>${esc(f.name)}</b><small>${pill}<b style="display:inline;color:var(--fg);font-weight:600">${brl(a)}</b>${bits.length?' · '+bits.join(' · '):''}</small></div>${right}</div>`;
+  return `<div class="row${p?' done':''}" tabindex="0" data-act="editFixed" data-id="${esc(f.id)}">${av(icOf(f))}<div class="n"><b>${esc(f.name)}</b><small>${pill}${bits.join(' · ')}</small></div><div class="v">${brl(a)}</div>${right}</div>`;
 }
 function limRow(f,c,edit){
   const a=amt(f,K),s=c.spent[f.id]||0,over=s>a;
@@ -449,9 +484,9 @@ function render(){
   else if(K>curKey)pd=`Cerca de ${brl(c.left/dim)} por dia neste mês`;
   else pd='Mês encerrado';
   $('perDay').textContent=pd;
-  const base=Math.max(c.inc,c.fx+c.lim+c.other+c.saved)||1;
-  $('bF').style.width=(c.fx/base*100)+'%';$('bV').style.width=((c.lim+c.other)/base*100)+'%';$('bS').style.width=(c.saved/base*100)+'%';
-  $('salLbl').innerHTML=`Entra <b>${brl(c.inc)}</b>${c.ex?` <span style="opacity:.8">(com ${brl(c.ex)} extra)</span>`:''}`;
+  const base=Math.max(c.inc,c.fx+c.lim+c.other+c.saved+c.carMine)||1;
+  $('bF').style.width=(c.fx/base*100)+'%';$('bV').style.width=((c.lim+c.other+c.carMine)/base*100)+'%';$('bS').style.width=(c.saved/base*100)+'%';
+  $('salLbl').innerHTML=`Entra <b>${brl(c.inc)}</b>${c.ex+c.ub?` <span style="opacity:.8">(com ${brl(c.ex+c.ub)} de ${c.ub&&c.ex?'Uber e extras':c.ub?'Uber':'extras'})</span>`:''}`;
 
   const bills=c.items.filter(f=>f.kind!=='limite'),unpaid=bills.filter(f=>!m.paid[f.id]).sort((a,b)=>((status(a,m,K)||{o:5}).o-(status(b,m,K)||{o:5}).o)||byDue(a,b));
   $('upcoming').innerHTML=!bills.length?empty('cal','Nenhuma conta ainda','Cadastre o que você paga todo mês, como aluguel, internet e assinaturas.','addFixed','Adicionar conta')
@@ -462,7 +497,7 @@ function render(){
   $('goalCard').hidden=!S.goals.length;
   $('goalMini').innerHTML=S.goals.map(g=>{const s=goalSaved(g);return `<div class="lim" data-go="metas" style="cursor:pointer"><div class="l1">${av(g.icon||'target')}<b>${esc(g.name)}</b><span class="small muted">${brl(s)} de ${brl(g.target)}</span></div><div class="pbar"><i style="--c:${IC[g.icon||'target'][0]};width:${g.target?Math.min(s/g.target,1)*100:0}%"></i></div></div>`}).join('');
 
-  const st=[['Contas do mês',c.fx],['Gastos e limites',c.lim+c.other],['Já pago',c.pd],['Falta pagar',c.fx-c.pd],['Guardado em metas',c.saved],['Salário',c.sl]];
+  const st=[['Contas do mês',c.fx],['Gastos e limites',c.lim+c.other],['Já pago',c.pd],['Falta pagar',c.fx-c.pd],['Guardado em metas',c.saved],['Salário',c.sl],['Ganhos Uber',c.ub],['Gastos seus com o carro',c.carMine]];
   $('stats').innerHTML=st.map(([l,v])=>`<div class="stat"><p>${l}</p><b>${brl(v)}</b></div>`).join('');
   $('extras').innerHTML=m.extras.length?m.extras.map(x=>`<div class="row" tabindex="0" data-act="editExtra" data-id="${esc(x.id)}">${av('wallet')}<div class="n"><b>${esc(x.desc)}</b></div><div class="v plus">+${brl(x.amount)}</div></div>`).join(''):'<p class="small muted" style="margin:4px 2px">Nenhuma renda extra neste mês.</p>';
   const ps=c.items.filter(f=>f.kind==='parcela');
@@ -473,6 +508,7 @@ function render(){
   const mx=Math.max(1,...rows.map(r=>Math.abs(r[1])));
   $('hist').innerHTML=rows.map(([kk,v])=>`<div class="hb"><span>${short(kk)}</span><div class="t"><i class="${v<0?'n':''}" style="width:${Math.abs(v)/mx*100}%"></i></div><b class="${v<0?'neg':''}">${v<0?'-':''}${brl(Math.abs(v))}</b></div>`).join('')+(rows.length<2?'<p class="small muted" style="margin:6px 0 0">O gráfico vai enchendo conforme os meses passam.</p>':'');
   const g={};m.vars.forEach(v=>{const n=catName(v.cat);g[n]=g[n]||{v:0,i:catIc(v.cat)};g[n].v+=v.amount});
+  if(c.carMine)g['Carro']={v:c.carMine,i:'car'};
   const cs=Object.entries(g).sort((a,b)=>b[1].v-a[1].v),cm=cs.length?cs[0][1].v:1;
   $('cats').innerHTML=cs.length?cs.map(([n,o])=>`<div class="hb" style="grid-template-columns:7.5em minmax(0,1fr) auto;--c:${IC[o.i][0]}"><span class="dot">${esc(n)}</span><div class="t"><i style="width:${o.v/cm*100}%"></i></div><b>${brl(o.v)}</b></div>`).join(''):'<p class="small muted" style="margin:4px 2px">Nenhum gasto neste mês.</p>';
 
@@ -504,6 +540,53 @@ function render(){
       <div class="small muted">${done?'Meta atingida.':'Faltam '+brl(Math.max(gl.target-s,0))}</div>
       <div class="acts"><button type="button" class="btn s p" data-act="dep" data-id="${esc(gl.id)}" data-dir="1">Guardar</button><button type="button" class="btn s" data-act="dep" data-id="${esc(gl.id)}" data-dir="-1">Retirar</button></div></div>`}).join('')
     :empty('target','Nenhuma meta ainda','Separe dinheiro para um objetivo, como uma viagem ou uma reserva. O valor guardado sai da sobra do mês.','addGoal','Criar meta');
+  renderCar();
+}
+
+const USE={trabalho:'Trabalho dela',uber:'Uber',lazer:'Lazer'};
+const partner=()=>(S.car&&S.car.partner)||'Namorada';
+const logTitle=x=>x.type==='gas'?'Gasolina · '+(USE[x.use]||''):x.desc;
+const hbRow=(l,v,max,col)=>`<div class="hb" style="grid-template-columns:7.5em minmax(0,1fr) auto;--c:${col}"><span class="dot">${esc(l)}</span><div class="t"><i style="width:${max?v/max*100:0}%"></i></div><b>${brl(v)}</b></div>`;
+function carCalc(k){
+  const c=calc(k),m=c.m,logs=m.car||[];
+  const bills=c.items.filter(f=>f.car&&f.kind!=='limite'),billsTot=bills.reduce((s,f)=>s+amt(f,k),0);
+  const gas=logs.filter(x=>x.type==='gas'),use={trabalho:0,uber:0,lazer:0};
+  gas.forEach(x=>use[x.use]=(use[x.use]||0)+x.amount);
+  const covered=billsTot+tot(logs.filter(x=>x.who==='eu'&&(x.type!=='gas'||x.use==='uber')));
+  return{c,m,logs,bills,billsTot,gas,use,covered,ub:c.ub,saldo:c.ub-covered};
+}
+function kmStats(){
+  const all=[];Object.values(S.months).forEach(m=>(m.car||[]).forEach(x=>{if(x.type==='gas'&&x.km>0)all.push(x)}));
+  all.sort((a,b)=>a.km-b.km);
+  const kml=[];for(let i=1;i<all.length;i++){const d=all[i].km-all[i-1].km;if(d>0&&all[i].liters>0)kml.push(d/all[i].liters)}
+  let cpk=null;if(all.length>=2){const d=all[all.length-1].km-all[0].km;if(d>0)cpk=tot(all.slice(1))/d}
+  const lit=all.filter(x=>x.liters>0),ppl=lit.length?tot(lit)/lit.reduce((s,x)=>s+x.liters,0):null;
+  const last5=kml.slice(-5);
+  return{n:all.length,kml:last5.length?last5.reduce((a,b)=>a+b,0)/last5.length:null,cpk,ppl,last:all.length?all[all.length-1].km:null};
+}
+function renderCar(){
+  const has=!!S.car,P=partner();
+  $('carSetup').hidden=has;$('carMain').hidden=!has;$('carCard').hidden=!has;
+  if(!has){$('carSetup').innerHTML=empty('car','Configure seu carro','Organize parcela, seguro, gasolina e manutenção, e veja se o Uber está pagando o carro.','carCfg','Configurar carro');return}
+  const z=carCalc(K),cov=z.covered?Math.min(z.ub/z.covered,1):(z.ub>0?1:0),pct=Math.round(cov*100);
+  $('carHero').classList.toggle('bad',z.saldo<0);
+  $('carHero').innerHTML=`<div class="lbl">${esc(S.car.name)} em ${ml()}</div><div class="big">${z.saldo<0?'-':''}${brl(Math.abs(z.saldo))}</div><div class="chip">${z.covered||z.ub?(z.saldo>=0?'Sobrou do Uber depois de pagar o carro':'Faltou para o Uber cobrir o carro'):'Lance os ganhos do Uber e os custos do carro'}</div><div class="bar"><i style="width:${pct}%;background:#fbbf24"></i></div><div class="crow"><span>O Uber cobriu</span><b>${pct}% dos custos</b></div><div class="crow"><span>Ganhos Uber</span><b>${brl(z.ub)}</b></div><div class="crow"><span>Custos pagos pelo Uber</span><b>${brl(z.covered)}</b></div><p class="small" style="margin:6px 0 0;opacity:.7">Parcela, seguro, manutenção e gasolina do Uber.</p>`;
+  $('carMini').innerHTML=`<div class="crow"><span>O Uber cobriu</span><b>${pct}% dos custos</b></div><div class="pbar"><i style="--c:#f59e0b;width:${pct}%"></i></div><div class="crow small muted"><span>Seus gastos com o carro no mês</span><span>${brl(z.c.carMine+z.billsTot)}</span></div>`;
+  $('carBills').innerHTML=z.bills.length?z.bills.sort(byDue).map(f=>billRow(f,z.c)).join(''):empty('cal','Nenhuma conta do carro','Adicione a parcela do financiamento e o seguro.','addCarBill','Adicionar conta');
+  const gt=tot(z.gas);
+  $('carGas').innerHTML=z.gas.length?`<div class="crow"><span>Total no mês</span><b>${brl(gt)}</b></div><div class="sub">Para que</div>${[['trabalho','#ec4899'],['uber','#22c55e'],['lazer','#8b5cf6']].map(([u,col])=>hbRow(USE[u],z.use[u]||0,gt,col)).join('')}<div class="sub">Quem pagou</div>${hbRow('Você',tot(z.gas.filter(x=>x.who==='eu')),gt,'#3b82f6')}${hbRow(P,tot(z.gas.filter(x=>x.who==='ela')),gt,'#ec4899')}`
+    :empty('fuel','Nenhum abastecimento neste mês',`Lance sempre que você ou ${esc(P)} colocarem gasolina.`,'addGas','Abastecer');
+  const L=[...z.logs.map(x=>({x,t:'car'})),...(z.m.uber||[]).map(x=>({x,t:'uber'}))].sort((a,b)=>b.x.date.localeCompare(a.x.date));
+  $('carLogs').innerHTML=L.length?L.map(({x,t})=>{const d=x.date.slice(8)+'/'+x.date.slice(5,7),k=x.date.slice(0,7);
+    if(t==='uber')return `<div class="row" tabindex="0" data-act="editLog" data-t="uber" data-id="${esc(x.id)}" data-k="${k}">${av('cash')}<div class="n"><b>Ganho Uber</b><small>${d}${x.km?' · '+x.km+' km rodados':''}</small></div><div class="v plus">+${brl(x.amount)}</div></div>`;
+    const i=x.type==='gas'?'fuel':x.type==='manut'?'wrench':'car';
+    return `<div class="row" tabindex="0" data-act="editLog" data-t="car" data-id="${esc(x.id)}" data-k="${k}">${av(i)}<div class="n"><b>${esc(logTitle(x))}</b><small>${d} · ${x.who==='eu'?'você pagou':esc(P)+' pagou'}${x.liters?' · '+String(x.liters).replace('.',',')+' L':''}</small></div><div class="v${x.who==='eu'?'':' muted'}">${brl(x.amount)}</div></div>`}).join('')
+    :'<p class="small muted" style="margin:4px 2px">Nada lançado neste mês.</p>';
+  $('carTodo').innerHTML=S.carTodo.length?S.carTodo.map(t=>`<div class="row" tabindex="0" data-act="editTodo" data-id="${esc(t.id)}">${av('wrench')}<div class="n"><b>${esc(t.name)}</b><small>Toque para editar ou marcar como feita</small></div><div class="v">${t.est?brl(t.est):''}</div></div>`).join('')+`<div class="crow" style="margin-top:8px"><span class="muted">Total previsto</span><b>${brl(S.carTodo.reduce((s,t)=>s+(t.est||0),0))}</b></div>`
+    :'<p class="small muted" style="margin:4px 2px">Anote o que o carro vai precisar, como pneus ou freios, e quanto deve custar. Assim você sabe quanto juntar.</p>';
+  const ks=kmStats();
+  $('carKm').innerHTML=ks.n<2?'<p class="small muted" style="margin:4px 2px">Ao abastecer, anote o km do painel e os litros. A partir do segundo registro o app calcula o consumo e o custo por km. O cálculo fica mais certo se você encher o tanque.</p>'
+    :`<div class="grid">${[['Km por litro',ks.kml?ks.kml.toFixed(1).replace('.',',')+' km/l':'Anote os litros'],['Gasolina por km',ks.cpk!=null?brl(ks.cpk):'Sem dados'],['Preço médio do litro',ks.ppl?brl(ks.ppl):'Anote os litros'],['Último km',ks.last.toLocaleString('pt-BR')]].map(([l,v])=>`<div class="stat"><p>${l}</p><b>${v}</b></div>`).join('')}</div>`;
 }
 
 let onSave=null,onDel=null,snap=null,tTimer=null,undoSnap=null;
@@ -524,8 +607,8 @@ const fv=n=>$('dlg').elements[n];
 const press=(sel,el)=>$('dB').querySelectorAll(sel).forEach(b=>b.setAttribute('aria-pressed',b===el));
 
 function quick(){
-  const o=[['addVar','bag','#f97316','Gasto','Algo que você comprou ou pagou hoje'],['addFixed','cal','#3b82f6','Conta','Algo que se repete todo mês'],['addExtra','wallet','#14b8a6','Renda extra','Dinheiro que entrou além do salário'],['addGoal','target','#8b5cf6','Meta','Juntar dinheiro para um objetivo']];
-  if(S.goals.length)o[3]=['dep','target','#8b5cf6','Guardar','Colocar dinheiro em uma meta'];
+  const o=[['addVar','bag','#f97316','Gasto','Algo que você comprou ou pagou'],['addGas','fuel','#f59e0b','Abastecer','Gasolina do carro'],['addUber','cash','#22c55e','Ganho Uber','Quanto você fez rodando'],['addFixed','cal','#3b82f6','Conta','Algo que se repete todo mês'],['addExtra','wallet','#14b8a6','Renda extra','Dinheiro além do salário'],['addGoal','target','#8b5cf6','Meta','Juntar para um objetivo']];
+  if(S.goals.length)o[5]=['dep','target','#8b5cf6','Guardar','Colocar dinheiro em uma meta'];
   open('O que você quer adicionar?',`<div class="acts4">${o.map(([a,i,c,t,s])=>`<button type="button" class="ab" data-act="${a}" data-dir="1">${av(i,c)}<span><b>${t}</b><br><small>${s}</small></span></button>`).join('')}</div>`);
 }
 
@@ -553,8 +636,8 @@ function syncKind(){
   $('dB').querySelectorAll('[data-only]').forEach(e=>e.hidden=!e.dataset.only.split(' ').includes(v));
   $('aLbl').textContent=v==='parcela'?'Valor da parcela (R$)':v==='limite'?'Quanto pode gastar no mês (R$)':'Valor mensal (R$)';
 }
-function editFixed(id){
-  const f=S.fixed.find(x=>x.id===id)||{name:'',kind:'fixa',due:'',icon:'',hist:[{from:'0000-00',amount:0}]};
+function editFixed(id,preset){
+  const f=S.fixed.find(x=>x.id===id)||Object.assign({name:'',kind:'fixa',due:'',icon:'',car:false,hist:[{from:'0000-00',amount:0}]},preset||{});
   const cur=f.kind==='parcela'?idx(K)-idx(f.start)+1:1;
   open(id?'Editar conta':'Nova conta',
   `<label class="f"><span>Nome</span><input name="name" value="${esc(f.name)}" autocomplete="off" placeholder="Ex.: Internet" ${id?'':'data-focus'}></label>
@@ -564,19 +647,20 @@ function editFixed(id){
    <div class="two" data-only="parcela"><label class="f"><span>Parcela deste mês</span><input name="cur" inputmode="numeric" value="${id&&f.kind==='parcela'?cur:''}" placeholder="Ex.: 3"></label><label class="f"><span>Total de parcelas</span><input name="total" inputmode="numeric" value="${id&&f.kind==='parcela'?f.total:''}" placeholder="Ex.: 12"></label></div>
    <label class="f" data-only="fixa parcela"><span>Dia do vencimento (opcional)</span><input name="due" inputmode="numeric" value="${esc(f.due||'')}" placeholder="Ex.: 10"></label>
    <p class="note" data-only="limite">Depois, ao lançar um gasto, escolha a categoria com o nome deste limite.</p>
+   <label style="display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:15px"><input type="checkbox" name="car" ${f.car?'checked':''} style="width:20px;height:20px"> Conta do carro</label>
    <input type="hidden" name="icon" value="${esc(f.icon||'')}">
    <details class="icp"><summary>Trocar ícone</summary><div class="icons">${['',...PICK].map(i=>`<button type="button" class="ip" data-act="pick" data-i="${i}" aria-pressed="${(f.icon||'')===i}" aria-label="${i||'Automático'}">${i?av(i):'<span class="ip-a">Auto</span>'}</button>`).join('')}</div></details>
    <p class="note">${id?`Mudanças de valor valem a partir de ${short(K)}. Os meses anteriores não mudam.`:`A conta entra a partir de ${short(K)}.`}</p>`,
-  ()=>{const name=fv('name').value.trim(),kind=fv('kind').value,a=num(fv('amount').value),d=kind==='limite'?'':fv('due').value.trim(),icon=fv('icon').value;
+  ()=>{const name=fv('name').value.trim(),kind=fv('kind').value,a=num(fv('amount').value),d=kind==='limite'?'':fv('due').value.trim(),icon=fv('icon').value,car=fv('car').checked;
     if(!name)return fail('Digite o nome da conta.');if(!(a>=0))return fail('Digite o valor.');
     if(d&&!(int(d)>=1&&int(d)<=31))return fail('O dia deve ser de 1 a 31.');
     let start,total;
     if(kind==='parcela'){const cc=int(fv('cur').value);total=int(fv('total').value);
       if(!(total>=1&&total<=480))return fail('Digite o total de parcelas.');if(!(cc>=1&&cc<=total))return fail('A parcela deste mês deve ser de 1 até o total.');
       start=keyOf(idx(K)-(cc-1))}
-    if(id){Object.assign(f,{name,kind,due:d,icon});if(amt(f,K)!==a)f.hist=setHist(f.hist,K,a);
+    if(id){Object.assign(f,{name,kind,due:d,icon,car});if(amt(f,K)!==a)f.hist=setHist(f.hist,K,a);
       if(kind==='parcela'){f.start=start;f.total=total}else if(f.from>K)f.from=K}
-    else S.fixed.push({id:uid(),name,kind,due:d,icon,from:K,hist:[{from:'0000-00',amount:a}],start,total});
+    else S.fixed.push({id:uid(),name,kind,due:d,icon,car,from:K,hist:[{from:'0000-00',amount:a}],start,total});
     return id?'Conta atualizada':`${name} adicionada`},
   id&&(()=>{const first=f.kind==='parcela'?f.start:f.from;
     if(first>=K)S.fixed=S.fixed.filter(x=>x.id!==id);else f.until=K;
@@ -631,6 +715,79 @@ function dep(id,dir){
   null,null,out?'Retirar':'Guardar');
 }
 
+const defDate=()=>K===curKey?today():K+'-01';
+const dateField=d=>`<div class="f"><span>Data</span><div class="days"><button type="button" class="btn s" data-act="day" data-d="${today()}" aria-pressed="${d===today()}">Hoje</button><button type="button" class="btn s" data-act="day" data-d="${yesterday()}" aria-pressed="${d===yesterday()}">Ontem</button><input name="date" type="date" value="${esc(d)}" style="min-height:40px;padding:6px 10px;border:1px solid var(--bd);border-radius:11px;background:var(--bg);font-size:16px"></div></div>`;
+const segBtns=(n,cur,opts)=>`<input type="hidden" name="${n}" value="${esc(cur)}"><div class="seg" style="grid-template-columns:repeat(${opts.length},minmax(0,1fr))">${opts.map(([v,l])=>`<button type="button" data-act="opt" data-n="${n}" data-v="${v}" aria-pressed="${v===cur}">${esc(l)}</button>`).join('')}</div>`;
+const amtField=v=>`<label class="amt"><span>R$</span><input name="amount" inputmode="decimal" placeholder="0,00" value="${v?toIn(v):''}" data-focus aria-label="Valor"></label>`;
+const okDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d);
+const kmVal=v=>{v=String(v).replace(/\D/g,'');return v?int(v):0};
+function gasDlg(id,k){
+  const m=mon(k||K),x=m.car.find(e=>e.id===id)||{amount:0,who:'eu',use:'uber',liters:0,km:0,date:defDate()},P=partner();
+  open(id?'Editar abastecimento':'Abastecimento',`${amtField(x.amount)}
+   <div class="f"><span>Quem pagou</span>${segBtns('who',x.who,[['eu','Você'],['ela',P]])}</div>
+   <div class="f"><span>Para que</span>${segBtns('use',x.use,[['trabalho','Trabalho dela'],['uber','Uber'],['lazer','Lazer']])}</div>
+   <div class="two"><label class="f"><span>Litros (opcional)</span><input name="liters" inputmode="decimal" value="${x.liters?toIn(x.liters):''}" placeholder="0,00"></label><label class="f"><span>Km no painel (opcional)</span><input name="km" inputmode="numeric" value="${x.km||''}" placeholder="Ex.: 72500"></label></div>
+   ${dateField(x.date)}
+   <p class="note">Só o que você pagou desconta da sua sobra.</p>`,
+  ()=>{const a=num(fv('amount').value),date=fv('date').value,lt=fv('liters').value.trim(),l=lt?num(lt):0,km=kmVal(fv('km').value);
+    if(!(a>0))return fail('Digite o valor.');if(!okDate(date))return fail('Escolha a data.');if(!(l>=0))return fail('Litros inválido.');
+    m.car=m.car.filter(e=>e.id!==id);mon(date.slice(0,7)).car.push({id:id||uid(),type:'gas',amount:a,who:fv('who').value,use:fv('use').value,liters:l,km,date});
+    return id?'Abastecimento atualizado':`Abastecimento de ${brl(a)} lançado`},
+  id&&(()=>{m.car=m.car.filter(e=>e.id!==id);return 'Abastecimento excluído'}),'Excluir','Salvar');
+}
+function manutDlg(id,k,pre){
+  const m=mon(k||K),x=m.car.find(e=>e.id===id)||Object.assign({type:'manut',amount:0,desc:'',who:'eu',km:0,date:defDate()},pre||{}),P=partner();
+  open(id?'Editar gasto do carro':'Manutenção e outros',`${amtField(x.amount)}
+   <div class="f"><span>Tipo</span>${segBtns('type',x.type,[['manut','Manutenção'],['outro','Outros (lavagem, multa...)']])}</div>
+   <label class="f"><span>Descrição</span><input name="desc" value="${esc(x.desc)}" autocomplete="off" placeholder="Ex.: Revisão, troca de óleo, pneus"></label>
+   <div class="f"><span>Quem pagou</span>${segBtns('who',x.who,[['eu','Você'],['ela',P]])}</div>
+   <label class="f"><span>Km no painel (opcional)</span><input name="km" inputmode="numeric" value="${x.km||''}" placeholder="Ex.: 72500"></label>
+   ${dateField(x.date)}`,
+  ()=>{const a=num(fv('amount').value),date=fv('date').value,type=fv('type').value,desc=fv('desc').value.trim()||(type==='manut'?'Manutenção':'Outros');
+    if(!(a>0))return fail('Digite o valor.');if(!okDate(date))return fail('Escolha a data.');
+    m.car=m.car.filter(e=>e.id!==id);mon(date.slice(0,7)).car.push({id:id||uid(),type,amount:a,desc,who:fv('who').value,km:kmVal(fv('km').value),date});
+    if(pre&&pre.todo)S.carTodo=S.carTodo.filter(t=>t.id!==pre.todo);
+    return id?'Gasto do carro atualizado':`${desc} lançado`},
+  id&&(()=>{m.car=m.car.filter(e=>e.id!==id);return 'Gasto do carro excluído'}),'Excluir','Salvar');
+}
+function uberDlg(id,k){
+  const m=mon(k||K),x=m.uber.find(e=>e.id===id)||{amount:0,km:0,date:defDate()};
+  open(id?'Editar ganho Uber':'Ganho Uber',`${amtField(x.amount)}
+   <label class="f"><span>Km rodados (opcional)</span><input name="km" inputmode="numeric" value="${x.km||''}" placeholder="Ex.: 120"></label>
+   ${dateField(x.date)}
+   <p class="note">Entra como renda do mês. É com ele que você paga a parcela, o seguro e a manutenção.</p>`,
+  ()=>{const a=num(fv('amount').value),date=fv('date').value;
+    if(!(a>0))return fail('Digite o valor.');if(!okDate(date))return fail('Escolha a data.');
+    m.uber=m.uber.filter(e=>e.id!==id);mon(date.slice(0,7)).uber.push({id:id||uid(),amount:a,km:kmVal(fv('km').value),date});
+    return id?'Ganho atualizado':`Ganho de ${brl(a)} lançado`},
+  id&&(()=>{m.uber=m.uber.filter(e=>e.id!==id);return 'Ganho excluído'}),'Excluir','Salvar');
+}
+function todoDlg(id){
+  const t=S.carTodo.find(x=>x.id===id)||{name:'',est:0};
+  open(id?'Manutenção pendente':'Nova manutenção pendente',`<label class="f"><span>O que precisa fazer</span><input name="name" value="${esc(t.name)}" autocomplete="off" placeholder="Ex.: Trocar pneus" ${id?'':'data-focus'}></label>
+   ${id?'':`<div class="sugs">${['Freios','Pneus',"Bomba d'água",'Coxins','Troca de óleo','Alinhamento','Revisão'].map(n=>`<button type="button" class="sg" data-act="sugName" data-n="${esc(n)}">${esc(n)}</button>`).join('')}</div>`}
+   <label class="f"><span>Valor previsto (R$, opcional)</span><input name="est" inputmode="decimal" value="${t.est?toIn(t.est):''}" placeholder="0,00"></label>
+   ${id?`<button type="button" class="btn w p" data-act="todoDone" data-id="${esc(id)}" style="margin-bottom:8px">Já fiz, lançar o gasto</button>`:''}`,
+  ()=>{const name=fv('name').value.trim(),e=fv('est').value.trim(),est=e?num(e):0;
+    if(!name)return fail('Digite o que precisa fazer.');if(!(est>=0))return fail('Valor inválido.');
+    if(id)Object.assign(t,{name,est});else S.carTodo.push({id:uid(),name,est});return id?'Pendência atualizada':`${name} adicionado às pendências`},
+  id&&(()=>{S.carTodo=S.carTodo.filter(x=>x.id!==id);return 'Pendência excluída'}));
+}
+function carCfg(){
+  const first=!S.car,cf=S.car||{name:'',partner:''};
+  open(first?'Configurar carro':'Dados do carro',`<label class="f"><span>Carro</span><input name="cname" value="${esc(cf.name)}" autocomplete="off" placeholder="Ex.: Onix Plus 2021" ${first?'data-focus':''}></label>
+   <label class="f"><span>Quem mais usa o carro</span><input name="partner" value="${esc(cf.partner)}" autocomplete="off" placeholder="Ex.: o nome da sua namorada"></label>
+   ${first?`<div class="sub">Financiamento (opcional)</div><div class="two"><label class="f"><span>Valor da parcela</span><input name="pv" inputmode="decimal" placeholder="0,00"></label><label class="f"><span>Dia do vencimento</span><input name="pd" inputmode="numeric" placeholder="Ex.: 10"></label></div><div class="two"><label class="f"><span>Parcela deste mês</span><input name="pc" inputmode="numeric" placeholder="Ex.: 1"></label><label class="f"><span>Total de parcelas</span><input name="pt" inputmode="numeric" placeholder="Ex.: 48"></label></div>
+   <div class="sub">Seguro (opcional)</div><div class="two"><label class="f"><span>Valor por mês</span><input name="sv" inputmode="decimal" placeholder="0,00"></label><label class="f"><span>Dia do vencimento</span><input name="sd" inputmode="numeric" placeholder="Ex.: 15"></label></div>`:'<p class="note">A parcela e o seguro ficam em Contas do carro, na aba Carro.</p>'}`,
+  ()=>{const name=fv('cname').value.trim()||'Meu carro',p=fv('partner').value.trim()||'Namorada',add=[];
+    if(first){const vd=x=>!x||(int(x)>=1&&int(x)<=31);
+      if(fv('pv').value.trim()){const a=num(fv('pv').value),cc=int(fv('pc').value),tt=int(fv('pt').value),d=fv('pd').value.trim();
+        if(!(a>0))return fail('Valor da parcela inválido.');if(!(tt>=1&&tt<=480&&cc>=1&&cc<=tt))return fail('Preencha a parcela deste mês e o total de parcelas.');if(!vd(d))return fail('O dia deve ser de 1 a 31.');
+        add.push({id:uid(),name:'Parcela do carro',kind:'parcela',car:true,due:d,icon:'car',from:K,start:keyOf(idx(K)-(cc-1)),total:tt,hist:[{from:'0000-00',amount:a}]})}
+      if(fv('sv').value.trim()){const a=num(fv('sv').value),d=fv('sd').value.trim();if(!(a>0))return fail('Valor do seguro inválido.');if(!vd(d))return fail('O dia deve ser de 1 a 31.');
+        add.push({id:uid(),name:'Seguro do carro',kind:'fixa',car:true,due:d,icon:'shield',from:K,hist:[{from:'0000-00',amount:a}]})}}
+    S.fixed.push(...add);S.car={name,partner:p};return first?'Carro configurado':'Dados do carro salvos'});
+}
 function download(name,text,type){
   const blob=new Blob([text],{type});
   try{const file=new File([blob],name,{type});if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:name}).catch(()=>{});return}}catch(e){}
@@ -640,12 +797,15 @@ function exportCSV(){
   const c=calc(K),m=c.m,n=v=>toIn(v),q=s=>'"'+String(s).replace(/"/g,'""')+'"',L=[];
   L.push(['Minhas Contas',cap(ml())+' de '+K.slice(0,4)].map(q).join(';'),'');
   L.push(['Resumo','Valor'].map(q).join(';'));
-  [['Salário',c.sl],['Rendas extras',c.ex],['Contas do mês',c.fx],['Limites',c.lim],['Gastos fora de limites',c.other],['Guardado em metas',c.saved],['Sobra',c.left]].forEach(([l,v])=>L.push(q(l)+';'+n(v)));
+  [['Salário',c.sl],['Rendas extras',c.ex],['Ganhos Uber',c.ub],['Gastos seus com o carro',c.carMine],['Contas do mês',c.fx],['Limites',c.lim],['Gastos fora de limites',c.other],['Guardado em metas',c.saved],['Sobra',c.left]].forEach(([l,v])=>L.push(q(l)+';'+n(v)));
   L.push('',['Conta','Tipo','Valor','Vencimento','Situação'].map(q).join(';'));
   c.items.forEach(f=>L.push([q(f.name),q({fixa:'Fixa',parcela:'Parcelada',limite:'Limite'}[f.kind]),n(amt(f,K)),q(f.due||''),q(f.kind==='limite'?'Usado '+brl(c.spent[f.id]||0):m.paid[f.id]?'Paga':'A pagar')].join(';')));
   L.push('',['Data','Gasto','Categoria','Valor'].map(q).join(';'));
   [...m.vars].sort((a,b)=>a.date.localeCompare(b.date)).forEach(v=>L.push([q(v.date.split('-').reverse().join('/')),q(v.desc),q(catName(v.cat)),n(v.amount)].join(';')));
   if(m.extras.length){L.push('',['Renda extra','Valor'].map(q).join(';'));m.extras.forEach(x=>L.push(q(x.desc)+';'+n(x.amount)))}
+  if(m.car.length||m.uber.length){L.push('',['Data','Carro','Quem pagou','Valor'].map(q).join(';'));
+    [...m.car].sort((a,b)=>a.date.localeCompare(b.date)).forEach(x=>L.push([q(x.date.split('-').reverse().join('/')),q(logTitle(x)),q(x.who==='eu'?'Você':partner()),n(x.amount)].join(';')));
+    m.uber.forEach(u=>L.push([q(u.date.split('-').reverse().join('/')),q('Ganho Uber'),q(''),n(u.amount)].join(';')))}
   download(`minhas-contas-${K}.csv`,'﻿'+L.join('\r\n'),'text/csv;charset=utf-8');
   toast('Planilha de '+ml()+' gerada');
 }
@@ -666,6 +826,7 @@ function help(){
    <h3>Resumo</h3><p>Mostra quanto sobra no mês e quanto dá para gastar por dia. As próximas contas aparecem com o botão Pagar.</p>
    <h3>Contas</h3><p>O que se repete todo mês. Toque no círculo quando pagar. Existem três tipos: fixa, parcelada (tem fim) e limite (um teto para algo que varia, como gasolina).</p>
    <h3>Gastos</h3><p>O que você gasta no dia a dia. Toque no + no topo e escolha Gasto. Use a busca para achar qualquer gasto de qualquer mês.</p>
+   <h3>Carro</h3><p>Parcela, seguro, gasolina, manutenção e ganhos do Uber. Em cada abastecimento você marca quem pagou e para que foi. Só o que você pagou desconta da sua sobra.</p>
    <h3>Metas</h3><p>Dinheiro que você separa para um objetivo. O valor guardado sai da sobra do mês, como se fosse uma conta.</p>
    <h3>Meses</h3><p>Use as setas no topo para ver outros meses. Cada mês guarda o que foi pago e gasto nele.</p>
    <h3>Errou algo?</h3><p>Depois de salvar, pagar ou excluir, aparece um aviso com o botão Desfazer.</p>
@@ -705,7 +866,7 @@ function applyTheme(){if(th==='light'||th==='dark')root.dataset.theme=th;else if
 const themeObs=new MutationObserver(()=>{if(th==='light'||th==='dark'){if(root.dataset.theme!==th)root.dataset.theme=th}else vt=root.dataset.theme||null});
 themeObs.observe(root,{attributes:true,attributeFilter:['data-theme']});
 const drawer=on=>{$('dw').classList.toggle('on',on);$('dw').setAttribute('aria-hidden',!on)};
-const goTab=t=>{tab=t;document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));['resumo','contas','gastos','metas'].forEach(p=>$('p-'+p).hidden=p!==t);window.scrollTo(0,0)};
+const goTab=t=>{tab=t;document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));['resumo','contas','gastos','carro','metas'].forEach(p=>$('p-'+p).hidden=p!==t);window.scrollTo(0,0)};
 
 document.addEventListener('click',e=>{
   const o=e.target.closest('[data-ob]');if(o){obGo(o.dataset.ob,o);return}
@@ -724,6 +885,14 @@ document.addEventListener('click',e=>{
   else if(a==='addFixed')editFixed();else if(a==='editFixed')editFixed(id);
   else if(a==='addVar')editVar();else if(a==='editVar')editVar(id,t.dataset.k);
   else if(a==='addExtra')editExtra();else if(a==='editExtra')editExtra(id);
+  else if(a==='addGas')gasDlg();else if(a==='addUber')uberDlg();else if(a==='addManut')manutDlg();else if(a==='addTodo')todoDlg();else if(a==='editTodo')todoDlg(id);
+  else if(a==='addCarBill')editFixed(null,{car:true,icon:'car'});else if(a==='carCfg')carCfg();
+  else if(a==='editLog'){const k=t.dataset.k;if(t.dataset.t==='uber')uberDlg(id,k);else{const x=mon(k).car.find(e=>e.id===id);if(x&&x.type==='gas')gasDlg(id,k);else manutDlg(id,k)}}
+  else if(a==='todoDone'){const td=S.carTodo.find(x=>x.id===id);close();manutDlg(null,null,{desc:td.name,amount:td.est||0,todo:td.id})}
+  else if(a==='sugName')fv('name').value=t.dataset.n;
+  else if(a==='opt'){const n=t.dataset.n,v=t.dataset.v;fv(n).value=v;$('dB').querySelectorAll(`[data-act=opt][data-n="${n}"]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+    if(n==='use')fv('use').dataset.touched=1;
+    if(n==='who'&&fv('use')&&!fv('use').dataset.touched){const u=v==='ela'?'trabalho':'uber';fv('use').value=u;$('dB').querySelectorAll('[data-act=opt][data-n="use"]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===u))}}
   else if(a==='addGoal')editGoal();else if(a==='editGoal')editGoal(id);
   else if(a==='dep')dep(id,+t.dataset.dir);
   else if(a==='salary')editSalary();else if(a==='backup')backup();else if(a==='help')help();else if(a==='export')exportCSV();

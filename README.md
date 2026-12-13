@@ -12,6 +12,7 @@ App para organizar as finanças do mês direto no celular. Funciona como PWA: d�
 - Limites de gasto (ex.: gasolina) com acompanhamento do quanto resta
 - Gastos por categoria, com lançamento rápido e busca em todos os meses
 - Rendas extras
+- Aba Carro: parcela, seguro, gasolina por uso e por quem pagou, manutenção pendente, consumo e ganhos do Uber cobrindo os custos
 - Metas de economia com depósitos e retiradas
 - Desfazer depois de salvar, pagar ou excluir
 - Exportação do mês para planilha (CSV)
