@@ -17,6 +17,12 @@ App para organizar as finanças do mês direto no celular. Funciona como PWA: d�
 - Desfazer depois de salvar, pagar ou excluir
 - Exportação do mês para planilha (CSV)
 - Histórico por mês e gráfico da sobra dos últimos meses
+- Contas variáveis (luz, água), com o valor real informado na hora de pagar, e contas anuais (IPVA, licenciamento)
+- Previsão da sobra dos próximos 6 meses, mostrando quando parcelas começam e terminam
+- Meta semanal do Uber para cobrir os custos do carro
+- Formulário separado (`#abastecer`) para outra pessoa enviar abastecimentos pelo WhatsApp, importados por código
+- Avisos de vencimento no Calendário do iPhone (arquivo .ics com alertas)
+- Lembrete de backup e pedido de armazenamento persistente
 - Tema claro, escuro ou automático
 - Backup e restauração dos dados por arquivo ou texto
 
