@@ -12,6 +12,18 @@
     <link rel="apple-touch-icon" href="/icon-180.png" />
     <link rel="icon" type="image/png" href="/icon-192.png" />
     <title>Minhas Contas</title>
+    <script>
+      // Aplica o tema antes da primeira pintura, para a tela não piscar.
+      try {
+        const theme = localStorage.getItem('minhas-contas-tema')
+        const dark =
+          theme === 'dark' ||
+          (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.classList.toggle('dark', dark)
+      } catch {
+        // Sem acesso ao armazenamento: fica no tema claro até o app carregar.
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
