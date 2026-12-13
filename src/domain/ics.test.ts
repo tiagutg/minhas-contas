@@ -6,6 +6,11 @@ const ics = (over: Parameters<typeof bill>[0]) =>
   buildICS(data({ fixed: [bill(over)] }), 'prev', NOW)
 
 describe('buildICS', () => {
+  it('escapa ponto e vírgula no nome', () => {
+    const file = ics({ name: 'Luz; água', due: '10' })
+    expect(file).toContain('SUMMARY:Pagar Luz\\; água')
+  })
+
   it('começa no próximo vencimento', () => {
     const file = ics({ name: 'Internet, casa', due: '10' })
     expect(file).toContain('DTSTART;VALUE=DATE:20270110')

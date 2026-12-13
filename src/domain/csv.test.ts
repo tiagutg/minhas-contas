@@ -26,4 +26,9 @@ describe('planilha do mês', () => {
     expect(lines).toContain('"03/12/2026";"Lanche";"Lazer";12,50')
     expect(lines).toContain('"04/12/2026";"Gasolina · Trabalho dela";"Namorada";50,00')
   })
+
+  it('escreve o tipo das contas anuais', () => {
+    const annual = data({ fixed: [bill({ name: 'IPVA', kind: 'anual', month: 12 })] })
+    expect(buildCSV(annual, '2026-12')).toContain('"IPVA";"Anual"')
+  })
 })

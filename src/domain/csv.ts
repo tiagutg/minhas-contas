@@ -3,7 +3,7 @@ import { amt, calc, categoryName } from './bills'
 import { logTitle } from './car'
 import { brl, toInput } from './format'
 import { capitalize, monthLong } from './months'
-import type { AppData, IsoDate, MonthKey } from './types'
+import type { AppData, BillKind, IsoDate, MonthKey } from './types'
 
 const quote = (value: string | number) => `"${String(value).replace(/"/g, '""')}"`
 const row = (...values: string[]) => values.map(quote).join(';')
@@ -11,9 +11,10 @@ const brDate = (date: IsoDate) => date.split('-').reverse().join('/')
 const byDate = <T extends { date: IsoDate }>(items: T[]) =>
   [...items].sort((a, b) => a.date.localeCompare(b.date))
 
-const KIND_LABEL: Record<string, string> = {
+const KIND_LABEL: Record<BillKind, string> = {
   fixa: 'Fixa',
   parcela: 'Parcelada',
+  anual: 'Anual',
   limite: 'Limite',
 }
 

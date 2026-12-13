@@ -6,9 +6,8 @@ import type { AppData } from './types'
 /** `prev`: avisa às 9h do dia anterior. `same`: às 9h do dia. */
 export type AlertTime = 'prev' | 'same'
 
-// O `;` não é escapado, igual ao app antigo.
 const escapeText = (x: string) =>
-  x.replace(/\\/g, '\\\\').replace(/,/g, '\\,').replace(/\n/g, '\\n')
+  x.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n')
 
 const icsDate = (y: number, m: number, d: number) => `${y}${pad(m)}${pad(d)}`
 
