@@ -32,4 +32,13 @@ Os dados ficam salvos apenas no navegador do aparelho (localStorage). Nada é en
 
 ## Tecnologias
 
-HTML, CSS e JavaScript puros, sem dependências, com manifest e service worker para funcionar como PWA.
+React e TypeScript com Vite, Tailwind CSS e shadcn/ui. A versão anterior, em HTML, CSS e JavaScript puros, está em `legacy/` como referência durante a migração.
+
+## Como rodar
+
+Precisa do Node.js 22 ou mais novo.
+
+```bash
+npm install
+npm run dev
+```
