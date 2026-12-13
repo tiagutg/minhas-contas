@@ -204,6 +204,9 @@ export function forecast(data: AppData, k: MonthKey): ForecastRow[] {
   })
 }
 
+/** Dias inteiros desde o último backup. */
+export const daysSince = (time: number, now = Date.now()) => Math.floor((now - time) / 864e5)
+
 /** O lembrete de backup deve aparecer? */
 export function needsBackup(data: AppData, now = Date.now()): boolean {
   const DAY = 864e5
