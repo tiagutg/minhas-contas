@@ -25,7 +25,7 @@ describe('esqueleto da interface', () => {
     render(<App />)
     await user.click(screen.getByRole('tab', { name: 'Carro' }))
     expect(screen.getByRole('tab', { name: 'Carro' }).getAttribute('aria-selected')).toBe('true')
-    expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('Carro')
+    expect(screen.getByText('Configure seu carro')).toBeTruthy()
   })
 
   it('muda de mês e volta para o atual', async () => {
