@@ -42,3 +42,16 @@ Precisa do Node.js 22 ou mais novo.
 npm install
 npm run dev
 ```
+
+## Testes
+
+```bash
+npm test          # domínio, store e telas (Vitest)
+npm run test:e2e  # fluxos completos no navegador (Playwright)
+```
+
+Fora do CI, os testes de navegador usam o Microsoft Edge instalado.
+
+## Publicação
+
+A cada push na `main`, o GitHub Actions roda lint e testes, gera o build e publica no GitHub Pages.
