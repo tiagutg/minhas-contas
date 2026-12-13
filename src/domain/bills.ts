@@ -217,3 +217,8 @@ export function needsBackup(data: AppData, now = Date.now()): boolean {
     now > (data.bkSnooze || 0)
   )
 }
+
+/** Devolve o mês dos dados, criando um vazio se ainda não existir. */
+export function ensureMonth(data: AppData, k: MonthKey): Month {
+  return (data.months[k] ??= emptyMonth())
+}
