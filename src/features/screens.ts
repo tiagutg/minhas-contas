@@ -6,7 +6,7 @@ import { GastosScreen } from '@/features/gastos/gastos-screen'
 import { CarroScreen } from '@/features/carro/carro-screen'
 import { MetasScreen } from '@/features/metas/metas-screen'
 
-export const SCREENS: Partial<Record<TabId, ComponentType>> = {
+export const SCREENS: Record<TabId, ComponentType> = {
   resumo: ResumoScreen,
   contas: ContasScreen,
   gastos: GastosScreen,

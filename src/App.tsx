@@ -3,14 +3,16 @@ import { AppHeader } from '@/components/layout/app-header'
 import { BottomNav } from '@/components/layout/bottom-nav'
 import { MonthSelector } from '@/components/layout/month-selector'
 import { SideMenu } from '@/components/layout/side-menu'
-import { TABS, type TabId } from '@/components/layout/tabs'
+import type { TabId } from '@/components/layout/tabs'
 import { Toaster } from '@/components/ui/sonner'
 import { monthOf } from '@/domain/months'
 import { AppContext } from '@/features/app-context'
 import { OnboardingGate } from '@/features/onboarding/onboarding-gate'
 import { SCREENS } from '@/features/screens'
 import { SheetHost, type SheetState } from '@/features/sheet-host'
+import { RefuelPage } from '@/features/refuel-link/refuel-page'
 import { actionSheet, type SheetSpec } from '@/features/sheet-types'
+import { useHash } from '@/hooks/use-hash'
 import { useNotices } from '@/hooks/use-notices'
 import { useTheme } from '@/hooks/use-theme'
 import { useAppStore } from '@/store'
@@ -19,6 +21,13 @@ import { useAppStore } from '@/store'
 const TOAST_OFFSET = { bottom: 'calc(84px + env(safe-area-inset-bottom))' }
 
 export default function App() {
+  const hash = useHash()
+  useTheme()
+  // O link de abastecimento mostra só o formulário.
+  return hash === '#abastecer' ? <RefuelPage /> : <MainApp />
+}
+
+function MainApp() {
   const currentMonth = monthOf(new Date())
   const [month, setMonth] = useState(currentMonth)
   const [tab, setTab] = useState<TabId>('resumo')
@@ -28,7 +37,6 @@ export default function App() {
   const [touring, setTouring] = useState(false)
   const saveFailed = useAppStore((s) => s.saveFailed)
 
-  useTheme()
   useNotices()
 
   const openSheet = useCallback((spec: SheetSpec) => {
@@ -69,16 +77,7 @@ export default function App() {
         )}
 
         <main id="painel" role="tabpanel" aria-labelledby={`tab-${tab}`}>
-          {Screen ? (
-            <Screen />
-          ) : (
-            <section className="mt-3.5 rounded-2xl border bg-card p-[18px] shadow-sm">
-              <h2 className="text-[17px] font-semibold">{TABS.find((t) => t.id === tab)!.label}</h2>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Esta tela ainda está em construção.
-              </p>
-            </section>
-          )}
+          <Screen />
         </main>
       </div>
 

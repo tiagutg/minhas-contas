@@ -64,4 +64,19 @@ describe('esqueleto da interface', () => {
     expect(data.fixed).toMatchObject([{ name: 'Gasolina', kind: 'limite' }])
     expect(screen.getByTestId('sobra').textContent).toContain('1.300,00')
   })
+
+  it('abre o formulário de abastecimento pelo link #abastecer', async () => {
+    const user = userEvent.setup()
+    location.hash = '#abastecer'
+    render(<App />)
+    expect(screen.getByRole('heading', { name: 'Abastecimento do carro' })).toBeTruthy()
+
+    await user.click(screen.getByRole('button', { name: 'Copiar mensagem' }))
+    expect(screen.getByRole('alert').textContent).toBe('Digite o valor.')
+
+    await user.type(screen.getByRole('textbox', { name: 'Valor' }), '50')
+    await user.click(screen.getByRole('button', { name: 'Copiar mensagem' }))
+    expect(await navigator.clipboard.readText()).toMatch(/MC1\.[A-Za-z0-9_-]+$/)
+    location.hash = ''
+  })
 })
